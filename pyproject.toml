@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audioai"
+version = "0.1.0"
+description = "Tamil-aware auto-editor: cut silences, fillers, repeats, and restarts from video"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Salman" }]
+dependencies = [
+    "faster-whisper>=1.0",
+    "click>=8.0",
+    "anthropic>=0.40",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "mypy>=1.10",
+]
+
+[project.scripts]
+audioai = "audioai.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
+markers = [
+    "integration: requires ffmpeg + real audio (auto-generated)",
+    "model: requires Whisper model download (slow, opt-in via AUDIOAI_RUN_MODEL_TESTS=1)",
+    "api: requires ANTHROPIC_API_KEY",
+]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+files = ["src/audioai"]
